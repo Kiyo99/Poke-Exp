@@ -22,6 +22,7 @@ class PokemonViewModel {
     private var pageSize = 20
     
     func loadPokemon(){
+        guard pokemon.isEmpty else { return }
         Task {
             let cachedPokemon = database.fetchPage(limit: pageSize, offset: currentOffset)
             if !cachedPokemon.isEmpty {
